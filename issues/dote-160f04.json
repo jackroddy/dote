@@ -3,7 +3,7 @@
   "title": "How does dote vary a config between machines?",
   "body": "The dotfiles now serve two Omarchy machines, a desktop and a MacBook. Some config differs between them:\n\n- `config/hypr/monitors.lua` names the desktop's DP-3 panel and an iPad output.\n- The MacBook needs Caps Lock bound to Esc. The desktop does this in its keyboard firmware.\n\n`dote` links one repo file per destination and has no notion of which machine it runs on.\n\n## Options\n\n| option | how | cost |\n|---|---|---|\n| per-machine file | `monitors.<key>.lua`, picked at link time | one file per machine for each file that differs |\n| runtime branch | the config reads a key and branches, as in Lua `require(\"hypr.machine.\" .. key)` | only for config languages that can branch: Lua and bash can, TOML cannot |\n| per-machine overlay | `config/<tool>/machine/<key>/` replaces files of the base | `dote` grows merge rules |\n\nWhichever option wins, the key cannot be the hostname. Jack's rule keeps hostnames out of shared records, and the dotfiles repo is on GitHub. A role name such as `desktop` or `laptop`, set in an untracked local file, avoids that.\n\nI lean to the runtime branch for Lua and bash, since the files that differ so far are code, with per-machine files kept for the formats that cannot branch.",
   "type": "decision",
-  "status": "open",
+  "status": "closed",
   "priority": 2,
   "labels": [],
   "parent": null,
@@ -13,10 +13,10 @@
   "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-11-26T09:17:52.541616375Z",
-  "updated_at": "2026-11-26T21:42:04.004414563Z",
-  "closed_at": null,
-  "close_reason": null,
-  "resolution": null,
+  "updated_at": "2026-11-26T21:42:04.012430723Z",
+  "closed_at": "2026-11-26T21:42:04.012430723Z",
+  "close_reason": "Decided in the note: no machine concept in dote; per-machine differences live in the config files or stay out of the repo.",
+  "resolution": "done",
   "notes": [
     {
       "id": "68f6ac82",
@@ -32,6 +32,9 @@
       "commit": "none",
       "branch": "main"
     },
-    "closed": null
+    "closed": {
+      "commit": "23b5e28",
+      "branch": "main"
+    }
   }
 }
