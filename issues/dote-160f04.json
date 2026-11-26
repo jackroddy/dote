@@ -13,11 +13,20 @@
   "lease_expires": null,
   "defer_until": null,
   "created_at": "2026-11-26T09:17:52.541616375Z",
-  "updated_at": "2026-11-26T09:17:52.541616375Z",
+  "updated_at": "2026-11-26T21:42:04.004414563Z",
   "closed_at": null,
   "close_reason": null,
   "resolution": null,
-  "notes": [],
+  "notes": [
+    {
+      "id": "68f6ac82",
+      "at": "2026-11-26T21:42:04.004413983Z",
+      "author": "Jack Roddy/71329385",
+      "text": "Decided: `dote` gets no notion of which machine it runs on. A file that must differ handles it inside itself, or stays out of the repo.\n\n- `monitors.lua` left the dotfiles repo. Each machine keeps a plain copy, because Omarchy's scaling keybind rewrites its `scale` and `omarchy_gdk_scale` lines, and a shared copy would carry one machine's scale to the other. The unmanaged-files report in dote-9eb68e needs to ignore it.\n- Caps Lock to Esc sits in the shared `input.lua` for every keyboard, so it needs no branch.\n- A config that does need to branch checks a hardware fact at load time, such as `/proc/device-tree/model` or the presence of a battery, never a hostname. Hyprland's Lua and bash can both do that.\n\nAll three options in the body were rejected, to keep the mechanism out of `dote`.",
+      "commit": "23b5e28",
+      "branch": "main"
+    }
+  ],
   "stamps": {
     "created": {
       "commit": "none",
