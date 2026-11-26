@@ -1,0 +1,28 @@
+{
+  "id": "dote-9eb68e",
+  "title": "dote reports files in a linked directory that the repo lacks",
+  "body": "A directory source in `link.toml`, such as `\".\" = \"~/.config/hypr\"`, links each file the repo directory holds. `--status` checks only those files, so a file that exists only at the destination goes unreported. `~/.config/hypr/decade.lua` sat outside the repo this way while the repo's `hyprland.lua` required it. Linking `hypr` on a second machine would have hit a Lua load error.\n\n## Proposal\n\n`--status` lists each plain file under a directory destination that has no counterpart in the repo, as a new class such as `unmanaged`.\n\n## Open\n\n- Destinations hold runtime state beside config. `~/.config/herdr/` holds logs and session snapshots. Those need ignoring, likely through an ignore list in `link.toml`.",
+  "type": "feature",
+  "status": "open",
+  "priority": 2,
+  "labels": [],
+  "parent": null,
+  "blocked_by": [],
+  "related": [],
+  "assignee": null,
+  "lease_expires": null,
+  "defer_until": null,
+  "created_at": "2026-11-26T09:17:52.534523424Z",
+  "updated_at": "2026-11-26T09:17:52.534523424Z",
+  "closed_at": null,
+  "close_reason": null,
+  "resolution": null,
+  "notes": [],
+  "stamps": {
+    "created": {
+      "commit": "none",
+      "branch": "main"
+    },
+    "closed": null
+  }
+}
