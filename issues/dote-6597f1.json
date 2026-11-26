@@ -1,0 +1,28 @@
+{
+  "id": "dote-6597f1",
+  "title": "dote reports drifted links, by hand or on a timer",
+  "body": "`dote <tools> --status` classifies each destination as `ok`, `missing`, `stale`, `conflict` or `blocked`. Nothing runs it unless someone remembers to. In November 2026 three files under `~/.config/hypr/` stayed plain files for weeks. A `sed -i`, a Write-tool write and one unknown cause had replaced their symlinks, so edits on that machine never reached the dotfiles repo. A `--status` run would have shown each one as `conflict`.\n\n## Proposal\n\n- A mode that checks every tool in `config/` at once. `dote` requires tools to be named so that no sweep links a tool the machine lacks, as once happened with polybar. A check only reports, so that reason does not apply to it.\n- An optional systemd user timer that runs the check and sends a desktop notification on drift.\n\n## Open\n\n- Should the check skip tools whose `[when]` does not match the machine?\n- Notify with `notify-send`, write a log, or both?",
+  "type": "feature",
+  "status": "open",
+  "priority": 2,
+  "labels": [],
+  "parent": null,
+  "blocked_by": [],
+  "related": [],
+  "assignee": null,
+  "lease_expires": null,
+  "defer_until": null,
+  "created_at": "2026-11-26T09:17:52.527510434Z",
+  "updated_at": "2026-11-26T09:17:52.527510434Z",
+  "closed_at": null,
+  "close_reason": null,
+  "resolution": null,
+  "notes": [],
+  "stamps": {
+    "created": {
+      "commit": "none",
+      "branch": "main"
+    },
+    "closed": null
+  }
+}
