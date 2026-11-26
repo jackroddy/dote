@@ -1,0 +1,28 @@
+{
+  "id": "dote-9ff47b",
+  "title": "dote clones the dotfiles repo from GitHub when the config names one",
+  "body": "`dote` reads `~/.config/dote/config.toml` and takes its `repo` field, a local path, as the dotfiles repo:\n\n```toml\nrepo = \"~/projects/dotfiles\"\n```\n\nJack wants the config to accept a GitHub repo in its place, laid out as `dote` expects: a `config/` directory with one directory per tool, each holding a `link.toml`. That is the full feature set for a new machine, where nothing is cloned yet.\n\n## Open\n\n- Where the clone lives, and whether `dote` pulls on every run or only on a command.\n- SSH or HTTPS. A new machine may have no key on GitHub yet.\n- The form in the config: a second field such as `github = \"owner/name\"`, or a URL in `repo`.",
+  "type": "feature",
+  "status": "open",
+  "priority": 3,
+  "labels": [],
+  "parent": null,
+  "blocked_by": [],
+  "related": [],
+  "assignee": null,
+  "lease_expires": null,
+  "defer_until": null,
+  "created_at": "2026-11-26T09:25:48.010716274Z",
+  "updated_at": "2026-11-26T09:25:48.010716274Z",
+  "closed_at": null,
+  "close_reason": null,
+  "resolution": null,
+  "notes": [],
+  "stamps": {
+    "created": {
+      "commit": "none",
+      "branch": "main"
+    },
+    "closed": null
+  }
+}
